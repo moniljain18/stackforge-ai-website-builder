@@ -217,6 +217,8 @@ export default function TemplatesPage() {
     };
 
     const filteredTemplates = templates.filter(tpl => {
+        // Only show templates admin has enabled for Browse Gallery
+        if (!tpl.isVisible) return false;
         if (selectedCategory === 'all') return true;
         // Check if the template ID or slug has the category name in it e.g. "portfolio/xyz"
         return tpl.id.includes(selectedCategory) || (tpl.categoryId && tpl.categoryId.includes(selectedCategory));

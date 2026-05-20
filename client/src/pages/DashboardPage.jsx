@@ -694,7 +694,7 @@ export default function DashboardPage() {
         {activeTab === "templates" &&
           (templates.length > 0 ? (
             <div className="lv-cards-grid" key="templates">
-              {templates.slice(0, 4).map((t) => (
+              {templates.filter(t => t.isVisible).slice(0, 4).map((t) => (
                 <div
                   key={t.id}
                   className="lv-project-card"
